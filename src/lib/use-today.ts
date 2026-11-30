@@ -32,7 +32,7 @@ export function useLongDate() {
 
   useEffect(() => {
     setLabel(
-      new Date().toLocaleDateString("pt-BR", {
+      new Date().toLocaleDateString("pt-AO", {
         day: "numeric",
         month: "long",
         year: "numeric",
