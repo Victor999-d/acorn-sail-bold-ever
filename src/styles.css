@@ -237,3 +237,53 @@ html.dark {
     animation: none;
   }
 }
+
+
+/* Visual refinement: calmer editorial dashboard with stronger hierarchy */
+@layer base {
+  body {
+    background:
+      radial-gradient(ellipse at 88% 0%, rgb(21 70 168 / 0.055), transparent 32rem),
+      var(--color-paper);
+  }
+  h1, h2, h3 { letter-spacing: -0.035em; }
+  input, select, textarea {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent);
+    outline: none;
+  }
+}
+@layer components {
+  aside[ class*="sticky"] {
+    border-color: color-mix(in srgb, var(--color-line) 72%, transparent);
+    box-shadow: 8px 0 28px rgb(23 32 51 / 0.025);
+  }
+  [aria-current="page"] {
+    position: relative;
+    font-weight: 650;
+  }
+  [aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    bottom: 25%;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-primary);
+  }
+  button, [role="button"], a {
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+  button:active:not(:disabled), [role="button"]:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .cover { transition: transform 220ms ease, box-shadow 220ms ease; }
+  .cover:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: var(--shadow-pop); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
