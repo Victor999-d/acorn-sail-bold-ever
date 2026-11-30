@@ -16,25 +16,25 @@ export function MetricCards() {
     {
       to: "/livros" as const,
       label: "Total de livros",
-      value: copies.toLocaleString("pt-BR"),
+      value: copies.toLocaleString("pt-AO"),
       detail: `${books.length} títulos no catálogo`,
     },
     {
       to: "/alunos" as const,
       label: "Alunos cadastrados",
-      value: students.length.toLocaleString("pt-BR"),
+      value: students.length.toLocaleString("pt-AO"),
       detail: "Vinculados às instituições da rede",
     },
     {
       to: "/distribuicao" as const,
       label: "Empréstimos ativos",
-      value: openLoans.length.toLocaleString("pt-BR"),
+      value: openLoans.length.toLocaleString("pt-AO"),
       detail: overdue === 1 ? "1 devolução atrasada" : `${overdue} devoluções atrasadas`,
     },
     {
       to: "/instituicoes" as const,
       label: "Instituições",
-      value: institutions.length.toLocaleString("pt-BR"),
+      value: institutions.length.toLocaleString("pt-AO"),
       detail: `${schools} escolas · ${universities} universidades`,
     },
   ];
