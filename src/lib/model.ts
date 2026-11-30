@@ -265,9 +265,9 @@ export function loanStatus(loan: Pick<Loan, "returned" | "due">, today: string):
 }
 
 export function matchesQuery(value: string, query: string) {
-  const needle = query.trim().toLocaleLowerCase("pt-BR");
+  const needle = query.trim().toLocaleLowerCase("pt-AO");
   if (!needle) return true;
-  return value.toLocaleLowerCase("pt-BR").includes(needle);
+  return value.toLocaleLowerCase("pt-AO").includes(needle);
 }
 
 export function monogram(title: string) {
@@ -275,16 +275,16 @@ export function monogram(title: string) {
   const parts = title
     .split(/\s+/)
     .map((part) => part.trim())
-    .filter((part) => part && !skip.has(part.toLocaleLowerCase("pt-BR")));
+    .filter((part) => part && !skip.has(part.toLocaleLowerCase("pt-AO")));
   const letters = `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`;
-  return letters.toLocaleUpperCase("pt-BR") || "ED";
+  return letters.toLocaleUpperCase("pt-AO") || "ED";
 }
 
 export function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "EL";
   const last = parts.length > 1 ? parts[parts.length - 1] : "";
-  return `${parts[0]?.[0] ?? ""}${last?.[0] ?? ""}`.toLocaleUpperCase("pt-BR");
+  return `${parts[0]?.[0] ?? ""}${last?.[0] ?? ""}`.toLocaleUpperCase("pt-AO");
 }
 
 export function validateBook(input: BookInput, books: Book[], ignoreId?: string): FieldErrors {
