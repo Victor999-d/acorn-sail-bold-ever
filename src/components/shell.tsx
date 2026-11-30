@@ -9,6 +9,8 @@ import {
   LayoutDashboard,
   Library,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Moon,
   Search,
   Settings,
@@ -30,7 +32,7 @@ const NAV = [
   { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
 ] as const;
 
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+function NavLinks({ onNavigate, collapsed = false }: { onNavigate?: () => void; collapsed?: boolean }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const settingsActive = pathname === "/configuracoes";
 
@@ -46,12 +48,12 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             aria-current={active ? "page" : undefined}
             onClick={onNavigate}
             className={cn(
-              "flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition-colors duration-150",
+              "nav-link flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition-colors duration-150",
               active ? "bg-primary-soft text-primary-ink" : "text-muted hover:bg-paper hover:text-ink",
             )}
           >
             <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            {item.label}
+            {!collapsed ? <span>{item.label}</span> : <span className="sr-only">{item.label}</span>}
           </Link>
         );
       })}
@@ -60,27 +62,27 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         aria-current={settingsActive ? "page" : undefined}
         onClick={onNavigate}
         className={cn(
-          "mt-auto flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition-colors duration-150",
+          "nav-link mt-auto flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition-colors duration-150",
           settingsActive ? "bg-primary-soft text-primary-ink" : "text-muted hover:bg-paper hover:text-ink",
         )}
       >
         <Settings className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-        Configurações
+        {!collapsed ? <span>Configurações</span> : <span className="sr-only">Configurações</span>}
       </Link>
     </nav>
   );
 }
 
-function Brand({ orgName }: { orgName: string }) {
+function Brand({ orgName, collapsed = false }: { orgName: string; collapsed?: boolean }) {
   return (
     <div className="flex items-center gap-3 px-5 py-5">
       <span className="grid size-10 shrink-0 place-items-center rounded-control bg-primary text-on-primary">
         <BookOpen className="size-5" strokeWidth={1.75} aria-hidden="true" />
       </span>
-      <span className="min-w-0">
+      {!collapsed ? <span className="min-w-0">
         <span className="block text-base font-semibold tracking-tight text-ink">EduLivros</span>
         <span className="block truncate text-xs text-muted">{orgName}</span>
-      </span>
+      </span> : <span className="sr-only">EduLivros · {orgName}</span>}
     </div>
   );
 }
@@ -90,6 +92,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const today = useToday();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menu, setMenu] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -164,10 +167,15 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-paper text-ink lg:flex">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface lg:flex">
-        <Brand orgName={edu.settings.orgName} />
-        <NavLinks />
-        <p className="px-6 pb-5 text-xs text-faint">Ano lectivo 2026 · Angola</p>
+      <aside className={cn("sidebar sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface lg:flex", sidebarCollapsed ? "w-[76px]" : "w-64")}>
+        <div className={cn("flex items-center", sidebarCollapsed ? "justify-center px-2" : "justify-between")}>
+          <Brand orgName={edu.settings.orgName} collapsed={sidebarCollapsed} />
+          <button type="button" className="sidebar-toggle mb-1 mr-2 grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-paper hover:text-ink" aria-label={sidebarCollapsed ? "Expandir menu lateral" : "Recolher menu lateral"} title={sidebarCollapsed ? "Expandir menu" : "Recolher menu"} onClick={() => setSidebarCollapsed((value) => !value)}>
+            {sidebarCollapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+          </button>
+        </div>
+        <NavLinks collapsed={sidebarCollapsed} />
+        {!sidebarCollapsed ? <p className="px-6 pb-5 text-xs text-faint">Ano lectivo 2026 · Angola</p> : <p className="sr-only">Ano lectivo 2026 · Angola</p>}
       </aside>
 
       {menu ? (
