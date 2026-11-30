@@ -45,11 +45,11 @@ export function MetricCards() {
         <Link
           key={card.label}
           to={card.to}
-          className="rounded-panel border border-line bg-surface p-4 shadow-card transition-colors duration-150 hover:border-primary/30 sm:p-5"
+          className="metric-card group relative overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-pop sm:p-6"
         >
-          <p className="text-sm text-muted">{card.label}</p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-ink">{card.value}</p>
-          <p className="mt-2 text-sm text-muted">{card.detail}</p>
+          <p className="text-sm font-medium text-muted">{card.label}</p>
+          <p className="mt-4 text-3xl font-semibold tracking-tight tabular-nums text-ink sm:text-4xl">{card.value}</p>
+          <p className="mt-2 text-xs leading-5 text-muted">{card.detail}</p>
         </Link>
       ))}
     </section>
